@@ -3,6 +3,6 @@ import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "./ClassHW4",
+  base: "/ClassHW4/",
   plugins: [react()],
 });
