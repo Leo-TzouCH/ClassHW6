@@ -1,0 +1,36 @@
+import { Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
+
+function FrontendLayout() {
+  return (
+    <>
+      <header>
+        <ul className="nav">
+          <li className="nav-item">
+            <Link className="nav-link" to="/">
+              首頁
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/product">
+              產品列表
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/cart">
+              購物車
+            </Link>
+          </li>
+        </ul>
+      </header>
+      <main>
+        <Outlet />
+      </main>
+      <footer className="mt-5 text-center">
+        <p>2026 ㊣ React 作品實戰班</p>
+      </footer>
+    </>
+  );
+}
+
+export default FrontendLayout;
