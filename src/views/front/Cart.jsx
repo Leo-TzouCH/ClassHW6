@@ -97,6 +97,7 @@ function Cart() {
                   cartItem.product.title
                 }
               </th>
+              {/*文字、圖示或按鈕與輸入框（<input> 或 <textarea>）組合在一起的bootstrap套件*/}
               <td>
                 <div className="input-group input-group-sm mb-3">
                   <input

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import axios from "axios";
 
 // 建立API設定
@@ -11,6 +12,19 @@ function Login({ getProducts, setIsAuth }) {
     password: "",
   });
 
+  //react hook form搭配useForm
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    mode: "onChange",
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+  });
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((preData) => ({
@@ -20,9 +34,9 @@ function Login({ getProducts, setIsAuth }) {
   };
 
   //串登入功能API
-  const onSubmit = async (e) => {
+  const onSubmit = async (formData) => {
     try {
-      e.preventDefault();
+      //e.preventDefault();
       const response = await axios.post(`${API_BASE}/admin/signin`, formData);
       const { token, expired } = response.data;
 
@@ -32,13 +46,13 @@ function Login({ getProducts, setIsAuth }) {
       // 設定 Axios 預設 Header
       axios.defaults.headers.common["Authorization"] = token;
 
-      getProducts(); // 登入成功後直接撈資料
-      setIsAuth(true); // 切換畫面
+      //getProducts(); // 登入成功後直接撈資料
+      //setIsAuth(true); // 切換畫面
       alert("登入成功");
+      console.log(response);
     } catch (error) {
-      setIsAuth(false);
+      //setIsAuth(false);
       console.error(error.response);
-      alert("登入失敗");
     }
   };
 
@@ -47,7 +61,12 @@ function Login({ getProducts, setIsAuth }) {
       <div className="row justify-content-center">
         <h1 className="mb-3 fw-bold text-center">請登入</h1>
         <div className="col-8">
-          <form id="form" className="form-signin" onSubmit={onSubmit}>
+          <form
+            id="form"
+            className="form-signin"
+            onSubmit={handleSubmit(onSubmit)}
+          >
+            {/*Email區*/}
             <div className="form-floating mb-3">
               <input
                 type="email"
@@ -55,13 +74,23 @@ function Login({ getProducts, setIsAuth }) {
                 id="username"
                 name="username"
                 placeholder="name@example.com"
-                value={formData.username}
-                onChange={handleInputChange}
-                required
-                autoFocus
+                //value={formData.username}
+                //onChange={handleInputChange}
+                {...register("username", {
+                  required: "請輸入 Email",
+                  pattern: {
+                    value: /^\S+@\S+$/i,
+                    message: "Email 格式不正確",
+                  },
+                })}
               />
               <label htmlFor="username">Email address</label>
             </div>
+            {errors.username && (
+              <p className="text-danger">{errors.username.message}</p>
+            )}
+
+            {/* 密碼區 */}
             <div className="form-floating">
               <input
                 type="password"
@@ -69,13 +98,19 @@ function Login({ getProducts, setIsAuth }) {
                 id="password"
                 name="password"
                 placeholder="password"
-                value={formData.password}
-                onChange={handleInputChange}
-                required
+                {...register("password", {
+                  required: "請輸入密碼",
+                  minLength: {
+                    value: 6,
+                    message: "密碼最少須6碼",
+                  },
+                })}
               />
               <label htmlFor="password">Password</label>
             </div>
-
+            {errors.password && (
+              <p className="text-danger mt-1 mb-0">{errors.password.message}</p>
+            )}
             <div className="container">
               <div className="row mt-2">
                 <div className="col-12">

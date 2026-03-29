@@ -7,7 +7,7 @@ function FrontendLayout() {
       <header>
         <ul className="nav">
           <li className="nav-item">
-            <Link className="nav-link" to="/">
+            <Link className="nav-link" to="/#">
               首頁
             </Link>
           </li>
@@ -19,6 +19,16 @@ function FrontendLayout() {
           <li className="nav-item">
             <Link className="nav-link" to="/cart">
               購物車
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/checkout">
+              結帳
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link className="nav-link" to="/login">
+              登入
             </Link>
           </li>
         </ul>
