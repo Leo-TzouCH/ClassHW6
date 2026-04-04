@@ -1,16 +1,20 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 // 建立API設定
 const API_BASE = import.meta.env.VITE_API_BASE;
 const API_PATH = import.meta.env.VITE_API_PATH;
 
 function Login({ getProducts, setIsAuth }) {
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
+  //  const [formData, setFormData] = useState({
+  //    username: "",
+  //    password: "",
+  //  });
+
+  //做路由的切換要引入useNavigate
+  const navigate = useNavigate();
 
   //react hook form搭配useForm
   const {
@@ -38,13 +42,17 @@ function Login({ getProducts, setIsAuth }) {
     try {
       //e.preventDefault();
       const response = await axios.post(`${API_BASE}/admin/signin`, formData);
+      console.log(response.data);
       const { token, expired } = response.data;
 
       // 寫入 Cookie
-      document.cookie = `hexToken=${token}; expires=${new Date(expired).toUTCString()}; path=/`;
+      document.cookie = `hexToken=${token}; expires=${new Date(expired)};`;
 
       // 設定 Axios 預設 Header
       axios.defaults.headers.common["Authorization"] = token;
+
+      //登入成功後導頁
+      navigate("/admin/product");
 
       //getProducts(); // 登入成功後直接撈資料
       //setIsAuth(true); // 切換畫面

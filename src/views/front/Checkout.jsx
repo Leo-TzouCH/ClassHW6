@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { RotatingLines } from "react-loader-spinner";
 import * as bootstrap from "bootstrap";
 import SingleProduct from "./SingleProduct";
-import SingleProductModal from "../../conponents/SingleProductModal";
+import SingleProductModal from "../../components/SingleProductModal";
 
 // 建立API設定
 const API_BASE = import.meta.env.VITE_API_BASE;

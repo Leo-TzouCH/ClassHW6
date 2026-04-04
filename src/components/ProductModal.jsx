@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import { createAsyncMessage } from "../slice/messageSlice";
 
 // 建立API設定
 const API_BASE = import.meta.env.VITE_API_BASE;
@@ -13,6 +15,10 @@ function ProductModal({
   closeModal,
 }) {
   const [tempData, setTempData] = useState(templateProduct);
+
+  //處發action(ex:createMessage、removeMessage) 用useDispatch
+  //註: 觸發動作用Dispatch、取得資料用Select
+  const dispatch = useDispatch();
 
   //點擊即傳資料進去 -> 變更templateProduct時就重新setTempData
   useEffect(() => {
@@ -60,11 +66,11 @@ function ProductModal({
 
   //串更新產品API
   const updateProduct = async (id) => {
-    let url = `${API_BASE}/api/${API_PATH}/admin/products`;
+    let url = `${API_BASE}/api/${API_PATH}/admin/product`;
     let method = "post";
     //編輯
     if (modalType === "edit") {
-      url = `${API_BASE}/api/${API_PATH}/admin/products/${id}`;
+      url = `${API_BASE}/api/${API_PATH}/admin/product/${id}`;
       method = "put";
     }
 
@@ -81,6 +87,7 @@ function ProductModal({
     try {
       const response = await axios[method](url, productData);
       console.log(response.data);
+      dispatch(createAsyncMessage(response.data));
       getProducts();
       closeModal();
     } catch (error) {
@@ -133,7 +140,7 @@ function ProductModal({
   return (
     <div
       className="modal fade"
-      id="productModal"
+      id="ProductModal"
       tabIndex="-1"
       role="dialog"
       aria-labelledby="productModalLabel"
